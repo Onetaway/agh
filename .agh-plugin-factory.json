@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "@agentmemory/agh",
+  "version": "0.9.37",
+  "canonicalId": "npm:@agentmemory/mcp@0.9.37",
+  "originRepo": "rohitg00/agentmemory",
+  "sourceDigest": "sha256:baf6a283411b6a730cae906204f8148055b7282b0631a515cf46ab4dee8ad08d",
+  "candidateDigest": "sha256:0da6b22154389e2b5636f1d4ba5c6123034cc6207dc7e5a92d8222a4fc849845",
+  "updatedAt": "2026-12-17T07:09:39.055Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@agentmemory/agh",
+  "version": "0.9.37",
+  "type": "module",
+  "exports": "./index.mjs",
+  "description": "AgentMemory for AGH: retrieve project decisions and cited evidence across AI agents through the AgentMemory standalone MCP server",
+  "license": "Apache-2.0",
+  "author": "Rohit Ghumare <ghumare64@gmail.com>",
+  "homepage": "https://github.com/rohitg00/agentmemory#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rohitg00/agentmemory",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/rohitg00/agentmemory/issues"
+  },
+  "keywords": [
+    "agh",
+    "agh-plugin",
+    "mcp",
+    "mcp-server",
+    "agent",
+    "memory",
+    "agentmemory",
+    "persistent-memory",
+    "retrieval"
+  ],
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools"
+        ]
+      }
+    ],
+    "provides": [
+      "tool"
+    ]
+  }
+}
