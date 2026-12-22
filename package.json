@@ -1,19 +1,18 @@
 {
   "name": "@agentmemory/agh",
-  "version": "0.9.37",
+  "version": "0.9.38",
   "type": "module",
   "exports": "./index.mjs",
   "description": "AgentMemory for AGH: retrieve project decisions and cited evidence across AI agents through the AgentMemory standalone MCP server",
   "license": "Apache-2.0",
   "author": "Rohit Ghumare <ghumare64@gmail.com>",
-  "homepage": "https://github.com/rohitg00/agentmemory#readme",
+  "homepage": "https://github.com/Onetaway/agh",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rohitg00/agentmemory",
-    "directory": "packages/mcp"
+    "url": "https://github.com/Onetaway/agh"
   },
   "bugs": {
-    "url": "https://github.com/rohitg00/agentmemory/issues"
+    "url": "https://github.com/Onetaway/agh/issues"
   },
   "keywords": [
     "agh",
@@ -28,7 +27,6 @@
   ],
   "files": [
     "index.mjs",
-    "mcp.json",
     "SETUP.md",
     "README.md",
     "LICENSE"
@@ -37,13 +35,61 @@
     "agh": ">=0.1.0 <0.2.0"
   },
   "agnes": {
+    "metadata": {
+      "displayName": "AgentMemory",
+      "summary": "Save, recall, and search project decisions and cited evidence across AI agents via AgentMemory.",
+      "description": "Lazily bridges @agentmemory/mcp (v0.9.37) into 6 AGH agentmemory_* tools for long-term memory save, recall, hybrid smart search, timeline, profile, and session listing.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "AgentMemory 跨代理记忆",
+          "summary": "跨代理保存、召回并混合检索项目决策与带引用证据，支持时间线与会话记忆。",
+          "description": "将 @agentmemory/mcp（v0.9.37）懒加载桥接为 6 个 AGH agentmemory_* 工具，支持长期记忆保存、召回、混合检索、时间线、画像与会话列表。"
+        }
+      }
+    },
     "plugins": [
       {
         "export": "main",
         "apiRange": "^5.0.0",
         "inject": [
           "tools"
-        ]
+        ],
+        "configReload": "next-session",
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "type": "string",
+              "default": "http://127.0.0.1:7373",
+              "title": "AgentMemory Server URL",
+              "description": "AgentMemory server base URL (AGENTMEMORY_URL)."
+            },
+            "dataDir": {
+              "type": "string",
+              "title": "Local Data Directory",
+              "description": "Directory for local memory storage and index files (AGENTMEMORY_DATA_DIR)."
+            },
+            "debug": {
+              "type": "boolean",
+              "default": false,
+              "title": "Debug Logging",
+              "description": "Enable AgentMemory MCP stderr debug logging (AGENTMEMORY_DEBUG=1)."
+            }
+          }
+        },
+        "metadata": {
+          "displayName": "AgentMemory",
+          "summary": "Save, recall, and search project decisions and cited evidence across AI agents via AgentMemory.",
+          "description": "Lazily bridges @agentmemory/mcp (v0.9.37) into 6 AGH agentmemory_* tools for long-term memory save, recall, hybrid smart search, timeline, profile, and session listing.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "AgentMemory 跨代理记忆",
+              "summary": "跨代理保存、召回并混合检索项目决策与带引用证据，支持时间线与会话记忆。",
+              "description": "将 @agentmemory/mcp（v0.9.37）懒加载桥接为 6 个 AGH agentmemory_* 工具，支持长期记忆保存、召回、混合检索、时间线、画像与会话列表。"
+            }
+          }
+        }
       }
     ],
     "provides": [
